@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@source "../src/**/*.{js,jsx}";
+
+@theme {
+  --color-mars-primary: #c1440e;
+  --color-mars-secondary: #ff6b35;
+  --color-mars-highlight: #e8c49a;
+  --color-space-deep: #08080f;
+  --color-space-glow: #1a0804;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  background-color: var(--color-space-deep);
+  color: white;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-space-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-space-glow);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a1505;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+/* Space Background Particles */
+.space-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: radial-gradient(circle at 50% 50%, #1a0804 0%, #08080f 100%);
+}
+
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+}
+
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.4) 110%);
+}
+
+.mission-text {
+  font-feature-settings: "tnum" on, "lnum" on;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 30px rgba(193, 68, 14, 0.4);
+}
+
+.subtitle-premium {
+  color: rgba(232, 196, 154, 0.5);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
